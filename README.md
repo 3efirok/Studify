@@ -1,3 +1,19 @@
+# Studify — flashcards study API
+
+REST API for a flashcards study app. Mobile client: [Studify-App](https://github.com/3efirok/Studify-App) (Expo / React Native).
+
+**What it does**
+
+- JWT authentication (register / login, bcrypt password hashing, auth middleware on protected routes)
+- Decks, cards and test questions — full CRUD, scoped to the owner
+- Deck sharing: generate a share code, open a shared deck by code, copy it into your own account
+- Study sessions in three modes — `CARD` (flip cards), `TEST` (the deck's own test questions), `TEST_FLASH` (a test generated from the deck's cards) — with per-answer tracking, per-card progress and a result summary
+- Swagger UI at `/api-docs`
+
+**Stack:** Node.js, TypeScript, Express, Prisma + PostgreSQL (migrations included), swagger-jsdoc.
+**Structure:** `routes → controllers → services`, Prisma client in `src/prisma`, shared access checks in `services/access.service.ts`, central error middleware.
+
+---
 # Studify
 
 REST API для навчального застосунку з колодами (decks), картками (flashcards), питаннями для тестів та навчальними сесіями.
